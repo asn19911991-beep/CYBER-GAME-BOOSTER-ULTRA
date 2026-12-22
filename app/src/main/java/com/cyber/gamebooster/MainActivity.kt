@@ -2,11 +2,12 @@ package com.cyber.gamebooster
 
 import android.app.Activity
 import android.os.Bundle
-import android.os.Build
+import android.os.Build as AndroidBuild
 import android.os.Environment
 import android.os.StatFs
 import android.os.BatteryManager
 import android.content.Intent
+import android.content.IntentFilter
 import android.content.pm.PackageManager
 import android.graphics.Color
 import android.net.ConnectivityManager
@@ -85,7 +86,7 @@ class MainActivity : Activity() {
         live=text("Ölçümler hazırlanıyor…",16); body.addView(live)
         btn("İzlemeyi başlat"){cpu()?.let{total0=it.first;idle0=it.second};monitor=true;handler.post(task)}
         btn("İzlemeyi durdur"){stopMonitor()}
-        card("Cihaz","$Build.MANUFACTURER $Build.MODEL\nAndroid ${Build.VERSION.RELEASE} • API ${Build.VERSION.SDK_INT}\nABI: ${Build.SUPPORTED_ABIS.joinToString()}")
+        card("Cihaz","$AndroidBuild.MANUFACTURER $AndroidBuild.MODEL\nAndroid ${AndroidBuild.VERSION.RELEASE} • API ${AndroidBuild.VERSION.SDK_INT}\nABI: ${AndroidBuild.SUPPORTED_ABIS.joinToString()}")
         card("Not","Pil sıcaklığı işlemci sıcaklığı değildir. Bazı CPU sensörleri Android tarafından engellenebilir.")
         btn("Geri"){home()}
     }
